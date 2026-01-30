@@ -64,6 +64,10 @@ Run API tests:
 Run UI tests:
 pytest -s -v tests/ui
 
+## Review
+This project is submitted for code review.
+
+
 
 
 
