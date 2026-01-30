@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Training folder
+lesson2_1/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+.DS_Store
