@@ -3,7 +3,6 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 
-
 @pytest.fixture
 def api_session():
     print("\n[SETUP] Preparing API session")
@@ -14,6 +13,10 @@ def api_session():
     yield headers
 
     print("\n[TEARDOWN] Cleaning up API session")
+
+@pytest.fixture(scope="session")
+def base_url():
+    return "https://reqres.in/api"
 
 
 

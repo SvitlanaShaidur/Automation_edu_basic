@@ -1,13 +1,9 @@
 import requests
 
-def test_get_user(api_session):
-    url = "https://reqres.in/api/users/2"
-
-    response = requests.get(url, headers=api_session)
-
-    print("\nRESPONSE JSON:")
-    print(response.json())
+def test_get_user(api_session, base_url):
+    response = requests.get(f"{base_url}/users/2", headers=api_session)
 
     assert response.status_code == 200
-    assert "data" in response.json()
-    assert response.json()["data"]["id"] == 2
+    data = response.json()
+    assert "data" in data
+    assert data["data"]["id"] == 2
