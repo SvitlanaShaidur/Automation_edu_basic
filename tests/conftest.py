@@ -7,17 +7,16 @@ from playwright.sync_api import sync_playwright
 def api_session():
     print("\n[SETUP] Preparing API session")
 
-    headers = {
-        "x-api-key": "reqres_942285658c5b47a7a356a67c28dbec8b"}
+    headers = {"x-api-key": "reqres_942285658c5b47a7a356a67c28dbec8b"}
 
     yield headers
 
     print("\n[TEARDOWN] Cleaning up API session")
 
+
 @pytest.fixture(scope="session")
 def base_url():
     return "https://reqres.in/api"
-
 
 
 @pytest.fixture(scope="session")
@@ -43,3 +42,6 @@ def page(browser):
     context.close()
 
 
+@pytest.fixture(scope="session")
+def ui_base_url():
+    return "https://the-internet.herokuapp.com"

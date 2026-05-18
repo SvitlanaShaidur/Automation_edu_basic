@@ -1,5 +1,6 @@
 import requests
 
+
 def test_get_user(api_session, base_url):
     response = requests.get(f"{base_url}/users/2", headers=api_session)
 
